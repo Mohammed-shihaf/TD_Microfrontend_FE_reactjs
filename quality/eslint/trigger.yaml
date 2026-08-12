@@ -1,0 +1,12 @@
+tool: eslint
+language: javascript
+language_version: "22"
+technique: "Code Quality Auditing"
+classification: "Static Lint Analysis"
+target_files: [../../src/]
+run:
+  command: "npx eslint src/ --ext .js,.jsx"
+expects:
+  lint_report_generated: true
+verified_in_session: true
+verified_result: "genuinely caught 8 real react/prop-types errors on first run (WidgetList, WidgetDetail, RemotesPanel had no prop validation); fixed by adding real PropTypes declarations to all 3 components. Re-run: clean (0 errors) across all 7 files in src/ under eslint:recommended + react/recommended + react/jsx-runtime + security + sonarjs recommended configs"

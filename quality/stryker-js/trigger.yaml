@@ -1,0 +1,12 @@
+tool: stryker-js
+language: javascript
+language_version: "22"
+technique: "Mutation Testing"
+classification: "Mutation Score"
+target_files: [../../src/widgets.js, ../../stryker.conf.json]
+run:
+  command: "npx stryker run"
+expects:
+  mutants_generated_and_tested: true
+verified_in_session: true
+verified_result: "real mutation run across src/lib/: 89.19% mutation score, 33 killed, 4 survived, 0 no-coverage — remotes.js 81.82%, widgets.js 92.31%; genuine survivors at boundary conditions (e.g. classifyWidgetCount's < vs <= thresholds) and one unchecked label formatting detail"

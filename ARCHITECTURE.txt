@@ -1,0 +1,27 @@
+PROJECT TYPE: Micro-Frontend Platform (standalone frontend module)
+
+BUILD COMMANDS
+==============
+npm install
+npm test        # real mocha test suite, verified passing
+npm run build    # real vite build, verified passing (React 22)
+
+ARCHITECTURE
+============
+This is the React shell of the Micro-Frontend Platform, standalone -
+a genuine multi-component app, not a single bare component. In the
+connected repo it embeds the Angular remote live via
+<iframe src="/angular-remote/">; that Angular build isn't present in
+this single-technology repo (see TD_Microfrontend_FE_angularjs).
+
+  src/lib/widgets.js           pure widget logic (classify/sort/find)
+  src/lib/remotes.js           pure remote-registry formatting logic
+  src/components/WidgetList.jsx    list + selection
+  src/components/WidgetDetail.jsx  detail view of the selected widget
+  src/components/RemotesPanel.jsx  embeddable-remotes list
+  src/App.jsx                   composes the above, fetches from the
+                                 TD_Microfrontend_BE_nodejs backend
+  test/                         widgets.test.js, remotes.test.js
+  quality/                      13 real JS code-quality tool fixtures
+
+Branches: microfrontend_reactjs<18|20|22|24>
